@@ -1,0 +1,71 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+palette = "gruvbox"
+add_newline = true
+command_timeout = 1000
+
+format = """
+[╭─ ](orange)[$username](bold orange)[$hostname](yellow) [$directory](bold aqua)$git_branch$git_status$git_metrics$python$nodejs$rust$golang$java$docker_context$cmd_duration
+[╰─ ](orange)$character"""
+
+right_format = "$time"
+
+[palettes.gruvbox]
+red = "#fb4934"
+green = "#b8bb26"
+yellow = "#fabd2f"
+blue = "#83a598"
+purple = "#d3869b"
+aqua = "#8ec07c"
+orange = "#fe8019"
+gray = "#928374"
+fg0 = "#fbf1c7"
+fg1 = "#ebdbb2"
+bg0 = "#282828"
+
+[username]
+show_always = true
+style_user = "bold orange"
+style_root = "bold red"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+style = "yellow"
+format = "[@$hostname]($style)"
+
+[directory]
+style = "bold aqua"
+truncation_length = 3
+truncate_to_repo = true
+format = "[$path]($style)[$read_only]($style) "
+
+[git_branch]
+symbol = ""
+style = "bold purple"
+format = "on [$symbol$branch]($style) "
+
+[git_status]
+style = "bold red"
+format = '([$all_status$ahead_behind]($style) )'
+
+[git_metrics]
+disabled = false
+added_style = "bold green"
+deleted_style = "bold red"
+format = '([+$added]($added_style) )([-$deleted]($deleted_style) )'
+
+[cmd_duration]
+min_time = 500
+format = "took [$duration]($style) "
+style = "bold yellow"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+
+[time]
+disabled = false
+time_format = "%H:%M"
+format = "[$time]($style)"
+style = "gray"

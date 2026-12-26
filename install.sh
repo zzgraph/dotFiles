@@ -142,6 +142,12 @@ declare -a bashRcConfig=(
 
 checkInstallConfig bashRcConfig "bashrc.d" ".bashrc.d" "false" "false"
 
+declare -a starshipConfig=(
+    "starship.toml"
+)
+
+checkInstallConfig starshipConfig "" ".config" "false" "false"
+
 declare -a vimBundle=(
     "commentary"
     "fugitive"
