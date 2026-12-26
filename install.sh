@@ -133,12 +133,28 @@ declare -a mltermConfig=(
 checkInstallConfig mltermConfig "mlterm" ".mlterm" "false" "false"
 
 declare -a bashRcConfig=(
-    "aliases"
-    "functions"
-    "ngCompletion"
-    "npmCompletion"
-    "paths"
+    "00-paths.sh"
+    "05-term.sh"
+    "10-aliases.sh"
+    "20-functions.sh"
+    "30-nvm.sh"
+    "40-fasd.sh"
+    "50-dircolors.sh"
+    "60-bash-completion.sh"
+    "75-npm-completion.sh"
+    "76-ng-completion.sh"
+    "80-lesspipe.sh"
+    "95-starship.sh"
 )
+
+# Move modules from older layouts out of ~/.bashrc.d so they are not
+# sourced twice after upgrading.
+for stale in aliases functions paths ngCompletion npmCompletion prompt git-prompt; do
+    staleFile="$HOME/.bashrc.d/$stale"
+    if [[ -e $staleFile || -L $staleFile ]]; then
+        backup_target "$staleFile"
+    fi
+done
 
 checkInstallConfig bashRcConfig "bashrc.d" ".bashrc.d" "false" "false"
 

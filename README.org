@@ -1,6 +1,30 @@
 * dotFiles
 
-My configuration files for vim, bash, tmux, mlterm, and git.
+My configuration files for vim, bash, tmux, mlterm, git, and Starship.
+
+* Bash structure
+
+Bash follows the Fedora layout: =~/.bashrc= sources =/etc/bashrc=, sets up
+PATH, and then sources every file in =~/.bashrc.d/= in lexical order.
+=~/.bash_profile= just sources =~/.bashrc=.
+
+Repository modules in =bashrc.d/=:
+
+- =00-paths.sh=: PATH additions, =GOPATH=, =EDITOR=, and =VISUAL=.
+- =05-term.sh=: 256-color TERM fixups for GNOME and eterm terminals.
+- =10-aliases.sh=: directory, systemctl, ls, and grep aliases.
+- =20-functions.sh=: the =extract= archive helper.
+- =30-nvm.sh=: loads nvm when installed.
+- =40-fasd.sh=: initializes fasd when installed.
+- =50-dircolors.sh=: loads =~/.dir_colors= with dircolors.
+- =60-bash-completion.sh=: system bash-completion setup.
+- =75-npm-completion.sh= and =76-ng-completion.sh=: npm and Angular CLI
+  completion scripts.
+- =80-lesspipe.sh=: lesspipe setup.
+- =95-starship.sh=: initializes the Starship prompt in interactive shells.
+
+Private or machine-local drop-ins such as =90-secrets.sh= can live in
+=~/.bashrc.d/= and are not tracked by this repository.
 
 * Installation
 
@@ -22,11 +46,9 @@ bash install.sh
 
 The script copies the configuration files into the home directory
 (=.bashrc=, =.bash_profile=, =.vimrc=, =.tmux.conf=, =.gitconfig=,
-=.gitignore_global=, =.bashrc.d/=, =.mlterm/=, =bin/emc=, and vim
-plugins under =~/.vim/bundle/=, and =starship.toml= to
-=~/.config/starship.toml=). The prompt is provided by Starship;
-=bash_profile= runs =starship init bash= when Starship is installed.
-Files whose content differs from the
-repository copy are first backed up to =~/.rcfiles.backup/= with a
-timestamp. Files that are already identical are left untouched, so the
-script can be run repeatedly.
+=.gitignore_global=, =.bashrc.d/=, =.mlterm/=, =bin/emc=, vim plugins
+under =~/.vim/bundle/=, and =starship.toml= to =~/.config/starship.toml=).
+Files whose content differs from the repository copy are first backed up
+to =~/.rcfiles.backup/= with a timestamp. Files that are already identical
+are left untouched, so the script can be run repeatedly. Modules from the
+old non-numbered layout are moved to the backup directory automatically.
