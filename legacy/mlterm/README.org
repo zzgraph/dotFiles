@@ -1,0 +1,12 @@
+* Legacy mlterm configuration
+
+These files are the old mlterm terminal configuration: Vazir Code font,
+Gruvbox-ish colors, window geometry, key bindings, and font aliases.
+
+They date from when default terminal emulators did not support Persian
+text and shaping properly. Modern terminals handle Persian out of the box,
+so mlterm is no longer used and its package is not included in
+=packages.txt=.
+
+The files are kept as a historical reference only; =install.sh= no longer
+installs them into =~/.mlterm/=.

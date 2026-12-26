@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Install configuration files for vim, mlterm, bash, tmux and git.
+# Install configuration files for vim, bash, tmux, git, and Starship.
 #
 # Files are copied from this repository into the home directory. If a
 # destination already exists with different content, it is moved to
@@ -119,18 +119,6 @@ declare -a binFiles=(
 )
 
 checkInstallConfig binFiles "bin" "bin" "false" "true"
-
-declare -a mltermConfig=(
-    "aafont"
-    "color"
-    "font"
-    "key"
-    "main"
-    "taafont"
-    "vaafont"
-)
-
-checkInstallConfig mltermConfig "mlterm" ".mlterm" "false" "false"
 
 declare -a bashRcConfig=(
     "00-paths.sh"
