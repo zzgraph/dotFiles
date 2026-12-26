@@ -24,6 +24,19 @@ Repository modules in =bashrc.d/=:
 Private or machine-local drop-ins such as =90-secrets.sh= can live in
 =~/.bashrc.d/= and are not tracked by this repository.
 
+* System packages
+
+The Fedora packages required by these dotfiles are listed in =packages.txt=
+and can be installed with:
+
+#+BEGIN_SRC sh
+bash install-packages.sh
+#+END_SRC
+
+The list contains =bash-completion=, =emacs=, =git=, =less=, =starship=,
+=tmux=, =vim-enhanced=, and =xsel=. =mlterm= configuration files are kept for
+reference, but mlterm is not available in the Fedora 45 repositories.
+
 * Installation
 
 Requirements: bash 4.3 or newer and GNU coreutils (=install= and =cmp=).

@@ -1,0 +1,8 @@
+bash-completion
+emacs
+git
+less
+starship
+tmux
+vim-enhanced
+xsel
