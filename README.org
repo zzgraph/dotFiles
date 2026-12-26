@@ -17,7 +17,7 @@ git submodule update --init --recursive
 Then run the installer:
 
 #+BEGIN_SRC sh
-./install.sh
+bash install.sh
 #+END_SRC
 
 The script copies the configuration files into the home directory
