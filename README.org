@@ -23,7 +23,9 @@ bash install.sh
 The script copies the configuration files into the home directory
 (=.bashrc=, =.bash_profile=, =.vimrc=, =.tmux.conf=, =.gitconfig=,
 =.gitignore_global=, =.bashrc.d/=, =.mlterm/=, =bin/emc=, and vim
-plugins under =~/.vim/bundle/=). Files whose content differs from the
+plugins under =~/.vim/bundle/=). The prompt is provided by Starship;
+=bash_profile= runs =starship init bash= when Starship is installed.
+Files whose content differs from the
 repository copy are first backed up to =~/.rcfiles.backup/= with a
 timestamp. Files that are already identical are left untouched, so the
 script can be run repeatedly.

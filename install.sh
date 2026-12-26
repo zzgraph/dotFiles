@@ -135,11 +135,9 @@ checkInstallConfig mltermConfig "mlterm" ".mlterm" "false" "false"
 declare -a bashRcConfig=(
     "aliases"
     "functions"
-    "git-prompt"
     "ngCompletion"
     "npmCompletion"
     "paths"
-    "prompt"
 )
 
 checkInstallConfig bashRcConfig "bashrc.d" ".bashrc.d" "false" "false"

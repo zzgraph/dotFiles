@@ -23,7 +23,6 @@ declare -a rcFiles=(
                     "$rcDirectory/functions"
                     "$rcDirectory/paths"
                     # "/etc/profile"
-                    "$rcDirectory/prompt"
                     "$rcDirectory/npmCompletion"
                     "$rcDirectory/ngCompletion"
                     )
@@ -41,6 +40,11 @@ fi
 
 if [[ -r "$HOME/.dir_colors" ]] && command -v dircolors >/dev/null 2>&1; then
     eval "$(dircolors -b "$HOME/.dir_colors")"
+fi
+
+# Starship prompt (replaces the old custom prompt in ~/.bashrc.d/prompt)
+if [[ $- == *i* ]] && command -v starship >/dev/null 2>&1; then
+    eval "$(starship init bash)"
 fi
 
 # Check for interactive bash and that we haven't already been sourced.
