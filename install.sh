@@ -127,11 +127,6 @@ declare -a configFiles=(
     "gitignore_global"
 )
 
-# check if platform is Cygwin and install .minttyrc
-if [[ $(uname -o 2>/dev/null) == "Cygwin" ]]; then
-    configFiles+=("minttyrc")
-fi
-
 checkInstallConfig configFiles "" "" "true" "false"
 
 declare -a binFiles=(

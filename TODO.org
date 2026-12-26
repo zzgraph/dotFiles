@@ -1,15 +1,34 @@
-#+TITLE: dotFiles todo list
+#+TITLE: dotFiles TODO
 
-* Adding dotEmacs as git submodule and push the project to remote github repository
-  - it's necessary to add emacs install script to current dotFiles install script
-* TODO Missing configurations [0/9]
-  - [ ] i3 configuration files ( and .xprofile)
-  - [ ] stylelintrc
-  - [ ] Adding airbnb eslint configurations as submodule
-  - [ ] Adding script to automatically create a working directory for nodejs java script project (creating term-project, running npm init, copy eslintrc etc. )
-  - [ ] adding rtorrentrc
-  - [ ] adding dunst rcfiles
-  - [ ] adding rofi rcfile
-  - [ ] compton.conf, w3m, ranger
-  - [ ] .keysnail and conkerorrc
+* Current setup
+- Shell: Fedora-style modular bash using =~/.bashrc.d/=; Starship prompt,
+  Gruvbox =dir_colors=, npm completion, bash-completion, and lesspipe.
+- Vim: native packages under =vim/pack/dotfiles/start/= (gruvbox,
+  lightline, lightline-gruvbox, fugitive, commentary).
+- tmux: Gruvbox status bar, C-a prefix, mouse and xsel clipboard copy.
+- Git: =gitconfig= and =gitignore_global=.
+- Packages: Fedora package list in =packages.txt= and
+  =install-packages.sh=.
+- Legacy: mlterm configuration under =legacy/mlterm/=.
+- Removed: custom bash prompt, fasd, nvm module, Angular completion,
+  Pathogen, unused Vim colorschemes, minttyrc, and the old telegram
+  symlink.
 
+* Done
+** DONE Modularize bash with bashrc.d and Fedora layout
+** DONE Add Starship configuration and remove custom prompt
+** DONE Add Gruvbox dir_colors database
+** DONE Add Fedora package list and installer script
+** DONE Move mlterm configuration to legacy/mlterm
+** DONE Migrate Vim from Pathogen to native packages
+** DONE Remove minttyrc and stale telegram symlink
+** DONE Merge phase branches into master
+** DONE Install dotfiles on the current Fedora 45 system
+
+* TODO
+** TODO Consider moving gitconfig to XDG location (~/.config/git/config)
+** TODO Revisit tmux bindings and status bar if needed
+** TODO Add optional configurations only if still wanted: i3/.xprofile,
+   rofi, dunst, rtorrent, compton, w3m, ranger
+** TODO Keep packages.txt in sync when adding new tools
+** TODO Periodically update Vim submodules with git submodule update --remote
