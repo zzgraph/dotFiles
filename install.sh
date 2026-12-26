@@ -142,14 +142,13 @@ declare -a bashRcConfig=(
     "50-dircolors.sh"
     "60-bash-completion.sh"
     "75-npm-completion.sh"
-    "76-ng-completion.sh"
     "80-lesspipe.sh"
     "95-starship.sh"
 )
 
 # Move modules from older layouts out of ~/.bashrc.d so they are not
 # sourced twice after upgrading.
-for stale in aliases functions paths ngCompletion npmCompletion prompt git-prompt; do
+for stale in aliases functions paths ngCompletion npmCompletion 76-ng-completion.sh prompt git-prompt; do
     staleFile="$HOME/.bashrc.d/$stale"
     if [[ -e $staleFile || -L $staleFile ]]; then
         backup_target "$staleFile"

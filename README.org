@@ -18,8 +18,7 @@ Repository modules in =bashrc.d/=:
 - =40-fasd.sh=: initializes fasd when installed.
 - =50-dircolors.sh=: loads =~/.dir_colors= with dircolors.
 - =60-bash-completion.sh=: system bash-completion setup.
-- =75-npm-completion.sh= and =76-ng-completion.sh=: npm and Angular CLI
-  completion scripts.
+- =75-npm-completion.sh=: npm command completion script.
 - =80-lesspipe.sh=: lesspipe setup.
 - =95-starship.sh=: initializes the Starship prompt in interactive shells.
 
