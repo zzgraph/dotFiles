@@ -11,10 +11,8 @@ PATH, and then sources every file in =~/.bashrc.d/= in lexical order.
 Repository modules in =bashrc.d/=:
 
 - =00-paths.sh=: PATH additions, =GOPATH=, =EDITOR=, and =VISUAL=.
-- =05-term.sh=: 256-color TERM fixups for GNOME and eterm terminals.
 - =10-aliases.sh=: directory, systemctl, ls, and grep aliases.
 - =20-functions.sh=: the =extract= archive helper.
-- =30-nvm.sh=: loads nvm when installed.
 - =50-dircolors.sh=: loads =~/.dir_colors= with dircolors. The repository
   =dir_colors= file is a 24-bit Gruvbox LS_COLORS database for archives,
   images, video, audio, documents, and source code.
