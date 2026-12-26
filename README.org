@@ -15,7 +15,6 @@ Repository modules in =bashrc.d/=:
 - =10-aliases.sh=: directory, systemctl, ls, and grep aliases.
 - =20-functions.sh=: the =extract= archive helper.
 - =30-nvm.sh=: loads nvm when installed.
-- =40-fasd.sh=: initializes fasd when installed.
 - =50-dircolors.sh=: loads =~/.dir_colors= with dircolors.
 - =60-bash-completion.sh=: system bash-completion setup.
 - =75-npm-completion.sh=: npm command completion script.
