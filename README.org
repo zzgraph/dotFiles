@@ -15,7 +15,9 @@ Repository modules in =bashrc.d/=:
 - =10-aliases.sh=: directory, systemctl, ls, and grep aliases.
 - =20-functions.sh=: the =extract= archive helper.
 - =30-nvm.sh=: loads nvm when installed.
-- =50-dircolors.sh=: loads =~/.dir_colors= with dircolors.
+- =50-dircolors.sh=: loads =~/.dir_colors= with dircolors. The repository
+  =dir_colors= file is a 24-bit Gruvbox LS_COLORS database for archives,
+  images, video, audio, documents, and source code.
 - =60-bash-completion.sh=: system bash-completion setup.
 - =75-npm-completion.sh=: npm command completion script.
 - =80-lesspipe.sh=: lesspipe setup.
@@ -43,8 +45,8 @@ bash install.sh
 #+END_SRC
 
 The script copies the configuration files into the home directory
-(=.bashrc=, =.bash_profile=, =.vimrc=, =.tmux.conf=, =.gitconfig=,
-=.gitignore_global=, =.bashrc.d/=, =.mlterm/=, =bin/emc=, vim plugins
+(=.bashrc=, =.bash_profile=, =.dir_colors=, =.vimrc=, =.tmux.conf=,
+=.gitconfig=, =.gitignore_global=, =.bashrc.d/=, =.mlterm/=, =bin/emc=, vim plugins
 under =~/.vim/bundle/=, and =starship.toml= to =~/.config/starship.toml=).
 Files whose content differs from the repository copy are first backed up
 to =~/.rcfiles.backup/= with a timestamp. Files that are already identical
