@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
 
-if [ -z "$DISPLAY" ]; then
-    IS_GRAPHICAL=true
-else
-    IS_GRAPHICAL=$(emacs --batch -Q --eval='(if (fboundp '"'"'tool-bar-mode) (message "true") (message "false"))' 2>&1)
-fi
+# Open files in a running Emacs server. Use a graphical client when a
+# display is available and this Emacs was built with GUI support,
+# otherwise fall back to a terminal frame.
 
-if $IS_GRAPHICAL; then
+is_graphical() {
+    [[ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]] || return 1
+    emacs --batch -Q --eval='(kill-emacs (if (or (fboundp (quote x-create-frame)) (fboundp (quote pgtk-create-frame)) (fboundp (quote ns-create-frame)) (fboundp (quote w32-create-window-frame))) 0 1))' 2>/dev/null
+}
+
+if is_graphical; then
     emacsclient -a "" "$@"
 else
     emacsclient -a "" -t "$@"
 fi
 
 # Local Variables:
-# Mode: sh
+# mode: sh
 # End:

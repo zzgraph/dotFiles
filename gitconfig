@@ -1,14 +1,13 @@
 [user]
 	email = shahab.shahsavari@outlook.com
-	name = Shahab Shahsabvari Alavidjeh
+	name = Shahab Shahsavari Alavidjeh
 [credential "https://github.com"]
 	username = zzgraph
 [push]
 	default = simple
-	autocrlf = true
 [core]
 	editor = "emacsclient -a \"\""
-	excludesfile = $HOME/.config/git/gitignore_global
+	excludesfile = ~/.gitignore_global
 
 [color]
 	ui = auto

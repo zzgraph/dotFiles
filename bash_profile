@@ -3,15 +3,11 @@
 #.bash_profile
 
 
-if [[ $COLORTERM == gnome-* && $TERM == xterm ]] && infocmp gnome-256color >/dev/null 2>&1; then
-    export TERM=gnome-256color;
-#elif [[ ! $COLORTERM == gnome-* && $TERM == xterm ]] && infocmp xterm-256color >/dev/null 2>&1; then
-    #    export TERM=xterm-256color;
-elif [[ $TERM == eterm-color ]] && infocmp eterm-color >/dev/null 2>&1; then
-    export TERM=eterm;
-else
-    export TERM=$TERM
-fi;
+if [[ ${COLORTERM:-} == gnome-* && ${TERM:-} == xterm ]] && infocmp gnome-256color >/dev/null 2>&1; then
+    export TERM=gnome-256color
+elif [[ ${TERM:-} == eterm-color ]] && infocmp eterm-color >/dev/null 2>&1; then
+    export TERM=eterm
+fi
 
 # NVM Specific configurations https://github.com/creationix/nvm
 export NVM_DIR="$HOME/.nvm"
@@ -20,28 +16,32 @@ export NVM_DIR="$HOME/.nvm"
 
 
 # Loading neseccery RC files from ~/.bashrc.d directory
-localRCDirectory=$HOME/.bashrc.d;
+rcDirectory="$HOME/.bashrc.d"
 
 declare -a rcFiles=(
-                    "$localRCDirectory/aliases"
-                    "$localRCDirectory/functions"
-                    "$localRCDirectory/paths"
+                    "$rcDirectory/aliases"
+                    "$rcDirectory/functions"
+                    "$rcDirectory/paths"
                     # "/etc/profile"
-                    "$localRCDirectory/prompt"
-                    "$localRCDirectory/npmCompletion"
-		    "$localRCDirectory/ngCompletion"
+                    "$rcDirectory/prompt"
+                    "$rcDirectory/npmCompletion"
+                    "$rcDirectory/ngCompletion"
                     )
 
-for i in ${!rcFiles[*]}; do
-    if [ -e ${rcFiles[$i]} ] && [ -r ${rcFiles[$i]} ]; then
-        source ${rcFiles[$i]};
-    fi;
-done;
+for rcFile in "${rcFiles[@]}"; do
+    if [[ -r $rcFile ]]; then
+        source "$rcFile"
+    fi
+done
 
 # initializing fasd https://github.com/clvv/fasd
-eval "$(fasd --init auto)"
+if command -v fasd >/dev/null 2>&1; then
+    eval "$(fasd --init auto)"
+fi
 
-eval $(dircolors -b $HOME/.dir_colors)
+if [[ -r "$HOME/.dir_colors" ]] && command -v dircolors >/dev/null 2>&1; then
+    eval "$(dircolors -b "$HOME/.dir_colors")"
+fi
 
 # Check for interactive bash and that we haven't already been sourced.
 if [ -n "${BASH_VERSION-}" -a -n "${PS1-}" -a -z "${BASH_COMPLETION_COMPAT_DIR-}" ]; then
@@ -63,7 +63,7 @@ if [ -n "${BASH_VERSION-}" -a -n "${PS1-}" -a -z "${BASH_COMPLETION_COMPAT_DIR-}
 fi
 
 
-unset rcFiles localRCDirectory;
+unset rcFiles rcDirectory rcFile;
 # less initialization script (sh)
 
 # All less.*sh files should have the same semantics!

@@ -1,137 +1,118 @@
 #!/usr/bin/env bash
 
-# Install condiguration files for vim, mlterm, bash, tmux and git This
-# script trys not to copy or create files as long as possible It
-# checks if a configuration file with the same name exists in the Home
-# folder (either a softli nk or regular file) the script will move it
-# to a backup folder names ~/.rcfiles.backup/ and append its name with
-# a datetime.
+# Install configuration files for vim, mlterm, bash, tmux and git.
+#
+# Files are copied from this repository into the home directory. If a
+# destination already exists with different content, it is moved to
+# ~/.rcfiles.backup/ with a timestamp before the new file is installed.
+# Existing files with identical content are left alone.
 
+set -uo pipefail
 
-# GNU readlink utility is used to dtermine if an existing softlink in
-# user home directory linked to the same file this install script
-# tries to link or is a soft link to an other file, this way the
-# script can safely decides to either delete the link or create a back
-# up
+for cmd in install cmp; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+        echo "This script needs the '$cmd' command from GNU coreutils." >&2
+        exit 1
+    fi
+done
 
-if [[ ! $(which readlink 2>/dev/null) ]]; then
-    echo "This script needs readlink command to perform";
-    echo "Please install readlink, it is part of gnu coreutils packge";
-    exit 1;
-fi
-
-# Check if backup folder is already created, if not creting it
-if [[ ! -d $HOME/.rcfiles.backup ]]; then
-   mkdir $HOME/.rcfiles.backup/;
-fi
+BACKUP_DIR="$HOME/.rcfiles.backup"
+mkdir -p "$BACKUP_DIR"
 
 # I use jalali calander for datetime if available
-if [[ $(which jdate 2>/dev/null) ]]; then
-    dateCmd=jdate;
+if command -v jdate >/dev/null 2>&1; then
+    dateCmd=jdate
 else
-    dateCmd=date;
+    dateCmd=date
 fi
 
-function checkInstallConfig () {
+timestamp() {
+    "$dateCmd" +%Y-%m-%d_%H:%M:%S
+}
 
+backup_target() {
+    local target="$1"
+    local base
+    base=$(basename "$target")
+    local backup="$BACKUP_DIR/$base.back.$(timestamp)"
+    local n=1
 
-    # usage: this function accepts four arguments first argument is an
-    # array consist of names of files or durectoies in current working
-    # directory, second argument especifies if list consistes of
-    # directories if "true" it assumes list contains just directory
-    # names and checks home folder if the directories with the same
-    # name exist, else it assume list contains files, checks if those
-    # file with the same name exist (if forth argument is set to non
-    # empty string) it prepend a dot in front of file names and if
-    # third argument is set to non empty string, it will use that
-    # string as the neme of subdirectory search a subdirectory inside
-    # home directory for configuration files.  finally whatever files
-    # whit the same name (in subdirectory if specified or prepended
-    # with dot if specified) this function findes, it will copy them
-    # to a directory named .rcfiles.backup inside home directory and append
-    # the name with a datetime
-    local oldConfig="$1[@]";
-    local hasDot="$4";
-    local from=$PWD/"$2";
-    local to=$HOME/"$3";
-    local isExecutable="$5"
+    while [[ -e $backup || -L $backup ]]; do
+        backup="$BACKUP_DIR/$base.back.$(timestamp).$n"
+        n=$((n + 1))
+    done
 
-    if [[ $hasDot == "true" ]]; then
-	Dot=".";
-    else
-	Dot="";
-    fi;
+    mv "$target" "$backup"
+    echo "Backed up $target to $backup"
+}
 
-    if [[ $isExecutable == "true" ]]; then
-	mode=775;
-    else
-	mode=664;
+# usage: checkInstallConfig filesVar srcSubdir destSubdir addDot makeExecutable
+#
+# filesVar names an array of file names in this repository. srcSubdir is
+# the directory inside the repository that holds them and destSubdir is the
+# directory inside $HOME to install into. With addDot=true a dot is prepended
+# to every destination name. With makeExecutable=true files are installed
+# with mode 775 instead of 664.
+checkInstallConfig() {
+    local -n filesRef="$1"
+    local srcSubdir="$2"
+    local destSubdir="$3"
+    local addDot="$4"
+    local makeExecutable="$5"
+    local srcDir="$PWD${srcSubdir:+/$srcSubdir}"
+    local destDir="$HOME${destSubdir:+/$destSubdir}"
+    local dot=""
+    local mode=664
+    local file src dest
+
+    if [[ $addDot == "true" ]]; then
+        dot="."
+    fi
+    if [[ $makeExecutable == "true" ]]; then
+        mode=775
     fi
 
-    for y in ${!oldConfig}; do
-	local cF=$to/$Dot$y
-	# Check if destination file exist an is a symbolic link
-	if [[  -h $cF ]]; then
-	    echo "$cF is exists an is a symbolic link";
-	    local symLink=$(readlink $cF);
-	    local actFile=$(find $from -name $y)
-	    if [[ $symLink == $actFile ]]; then
-		echo "$cF is a symbolic link to the same configuration file you try to install";
-		echo "I remove your $Dot$y to create a new file";
-		rm $cF;
-		install $from/$y $cF --backup=existing --suffix=.back.$(date +%Y-%m-%d_%H:%M:%S) -C -D -v --mode=$mode;
-	    else
-		echo "$cF is a symlink to another configuration file I will create a backup of it in $HOME/.rcfiles.backup/ folder"
-		mv $cF $HOME/.rcfiles.backup/$y.back.$($dateCmd +%Y-%m-%d_%H:%M:%S);
-		install $from/$y $cF --backup=existing --suffix=.back.$(date +%Y-%m-%d_%H:%M:%S) -C -D -v --mode=$mode;
-	    fi
+    for file in "${filesRef[@]}"; do
+        src="$srcDir/$file"
+        dest="$destDir/$dot$file"
 
-	elif [[ -e $cF && -f $cF && ! -h $cF || -d $cF ]]; then
+        if [[ ! -e $src ]]; then
+            echo "Skipping $file: $src does not exist" >&2
+            continue
+        fi
 
-	    echo "Your previous version of $Dot$y seems to be an actual file, I create a backup of it right ther in your home directory";
-	    echo "It has been renamed to $cF.back$($dateCmd +%Y-%m-%d_%H:%M:%S)";
-	    install $from/$y $cF --backup=existing --suffix=.back.$(date +%Y-%m-%d_%H:%M:%S) -C -D -v --mode=$mode;
+        if [[ -e $dest || -L $dest ]]; then
+            if [[ -f $dest && ! -L $dest ]] && cmp -s "$src" "$dest"; then
+                echo "$dest is already up to date"
+                continue
+            fi
+            backup_target "$dest"
+        fi
 
-        else
-	    echo "It does not seem to be any previous version of $Dot$y in your home folder";
-	    install $from/$y $cF --backup=existing --suffix=.back.$(date +%Y-%m-%d_%H:%M:%S) -C -D -v --mode=$mode;
-	fi;
-	for i in $(find $to -maxdepth 1 -type f -name $y.back* ); do
-	    if [[ -n $i ]]; then
-		mv $i $HOME/.rcfiles.backup/;
-	    fi
-	done
-    done;
-
-};
-
+        install -D -m "$mode" "$src" "$dest"
+        echo "Installed $dest"
+    done
+}
 
 # Configuration files which we should prepend their name with dot and
 # install in home folder
 
 declare -a configFiles=(
-    #"bashrc"
+    "bashrc"
+    "bash_profile"
     "vimrc"
     "dir_colors"
-    #"bash_profile"
     "gitconfig"
     "tmux.conf"
     "gitignore_global"
 )
 
 # check if platform is Cygwin and install .minttyrc
-if [[ $(uname -o) == Cygwin ]]; then
-    configFiles+=" minttyrc";
+if [[ $(uname -o 2>/dev/null) == "Cygwin" ]]; then
+    configFiles+=("minttyrc")
 fi
 
 checkInstallConfig configFiles "" "" "true" "false"
-
-
-# declare -a noDotConfig=(
-# )
-
-# checkInstallConfig noDotConfig "flase" "" "false" "false"
-
 
 declare -a binFiles=(
     "emc"
@@ -181,32 +162,29 @@ declare -a vimBundle=(
     "zenburn"
 )
 
-for vim in ${vimBundle[@]}; do
-    declare bundleFiles1=($(ls $PWD/vim/bundle/$vim/plugin 2>/dev/null));
-    declare bundleFiles2=($(ls $PWD/vim/bundle/$vim/doc 2>/dev/null));
-    declare bundleFiles3=($(ls $PWD/vim/bundle/$vim/colors 2>/dev/null));
-    declare bundleFiles4=($(ls $PWD/vim/bundle/$vim/autoload 2>/dev/null));
-    declare bundleFiles5=($(ls $PWD/vim/bundle/$vim/test 2>/dev/null));
+if [[ ! -f $PWD/vim/bundle/vim-pathogen/autoload/pathogen.vim ]]; then
+    echo "Vim submodules are not initialized. Run: git submodule update --init --recursive" >&2
+fi
 
-    if [[ -n $bundleFiles1 ]]; then
-	checkInstallConfig bundleFiles1 "vim/bundle/$vim/plugin" ".vim/bundle/$vim/plugin" "false" "false";
-    fi
-    
-    if [[ -n $bundleFiles2 ]]; then
-	checkInstallConfig bundleFiles2 "vim/bundle/$vim/doc" ".vim/bundle/$vim/doc" "false" "false";
-    fi
-    
-    if [[ -n $bundleFiles3 ]]; then
-	checkInstallConfig bundleFiles3 "vim/bundle/$vim/colors" ".vim/bundle/$vim/colors" "false" "false";
-    fi
-    
-    if [[ -n $bundleFiles4 ]]; then
-	checkInstallConfig bundleFiles4 "vim/bundle/$vim/autoload" ".vim/bundle/$vim/autoload" "false" "false";
-    fi
-    
-    if [[ -n $bundleFiles5 ]]; then
-	checkInstallConfig bundleFiles5 "vim/bundle/$vim/test" ".vim/bundle/$vim/test" "false" "false";
-    fi
+shopt -s nullglob
+
+for vim in "${vimBundle[@]}"; do
+    for subdir in plugin doc colors autoload test; do
+        bundleDir="$PWD/vim/bundle/$vim/$subdir"
+        [[ -d $bundleDir ]] || continue
+
+        bundleFiles=()
+        for path in "$bundleDir"/*; do
+            [[ -f $path ]] || continue
+            bundleFiles+=("$(basename "$path")")
+        done
+
+        if (( ${#bundleFiles[@]} > 0 )); then
+            checkInstallConfig bundleFiles "vim/bundle/$vim/$subdir" ".vim/bundle/$vim/$subdir" "false" "false"
+        fi
+    done
 done
 
-exit 0;
+shopt -u nullglob
+
+exit 0
