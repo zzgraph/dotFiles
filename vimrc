@@ -1,8 +1,6 @@
 set nocompatible
-" Pathogen is in a non conventional place, find it and run it
-
-runtime bundle/vim-pathogen/autoload/pathogen.vim
-execute pathogen#infect()
+" Vim uses its built-in package system. Plugins are installed under
+" ~/.vim/pack/dotfiles/start/ and loaded automatically.
 
 " Loading color scheme
 "

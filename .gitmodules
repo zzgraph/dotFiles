@@ -1,45 +1,15 @@
-[submodule "vim/bundle/vim-pathogen"]
-	path = vim/bundle/vim-pathogen
-	url = https://github.com/tpope/vim-pathogen.git
-[submodule "vim/bundle/happy_hacking.vim"]
-	path = vim/bundle/happy_hacking.vim
-	url = https://github.com/YorickPeterse/happy_hacking.vim.git
-[submodule "vim/bundle/gruvbox"]
-	path = vim/bundle/gruvbox
-	url = https://github.com/morhetz/gruvbox.git
-[submodule "vim/bundle/tender-colorscheme"]
-	path = vim/bundle/tender-colorscheme
-	url = https://github.com/jacoborus/tender.vim.git
-[submodule "vim/bundle/zenburn"]
-	path = vim/bundle/zenburn
-	url = https://github.com/jnurmine/Zenburn.git
-[submodule "vim/bundle/jellybeans"]
-	path = vim/bundle/jellybeans
-	url = https://github.com/nanotech/jellybeans.vim.git
-[submodule "vim/bundle/papercolor"]
-	path = vim/bundle/papercolor
-	url = https://github.com/NLKNguyen/papercolor-theme.git
-[submodule "vim/bundle/wombat256"]
-	path = vim/bundle/wombat256
-	url = https://github.com/vim-scripts/wombat256.vim.git
-[submodule "vim/bundle/solarized8"]
-	path = vim/bundle/solarized8
-	url = https://github.com/lifepillar/vim-solarized8.git
-[submodule "vim/bundle/vorange"]
-	path = vim/bundle/vorange
-	url = https://github.com/Marfisc/vorange.git
-[submodule "vim/bundle/mlterm-syntax"]
-	path = vim/bundle/mlterm-syntax
-	url = https://github.com/mytoh/vim-mlterm.git
-[submodule "vim/bundle/fugitive"]
-	path = vim/bundle/fugitive
-	url = https://github.com/tpope/vim-fugitive.git
-[submodule "vim/bundle/commentary"]
-	path = vim/bundle/commentary
+[submodule "vim/pack/dotfiles/start/commentary"]
+	path = vim/pack/dotfiles/start/commentary
 	url = https://github.com/tpope/vim-commentary.git
-[submodule "vim/bundle/lightline"]
-	path = vim/bundle/lightline
+[submodule "vim/pack/dotfiles/start/fugitive"]
+	path = vim/pack/dotfiles/start/fugitive
+	url = https://github.com/tpope/vim-fugitive.git
+[submodule "vim/pack/dotfiles/start/gruvbox"]
+	path = vim/pack/dotfiles/start/gruvbox
+	url = https://github.com/morhetz/gruvbox.git
+[submodule "vim/pack/dotfiles/start/lightline"]
+	path = vim/pack/dotfiles/start/lightline
 	url = https://github.com/itchyny/lightline.vim.git
-[submodule "vim/bundle/lightline-gruvbox"]
-	path = vim/bundle/lightline-gruvbox
+[submodule "vim/pack/dotfiles/start/lightline-gruvbox"]
+	path = vim/pack/dotfiles/start/lightline-gruvbox
 	url = https://github.com/shinchu/lightline-gruvbox.vim.git

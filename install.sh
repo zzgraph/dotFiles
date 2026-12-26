@@ -94,6 +94,26 @@ checkInstallConfig() {
     done
 }
 
+# Link a whole directory (used for Vim packages, which may contain nested
+# autoload directories). Re-running with the same link is a no-op.
+install_tree_link() {
+    local src="$1"
+    local dest="$2"
+
+    if [[ -L $dest && $(readlink -f "$dest") == $(readlink -f "$src") ]]; then
+        echo "$dest is already up to date"
+        return
+    fi
+
+    if [[ -e $dest || -L $dest ]]; then
+        backup_target "$dest"
+    fi
+
+    mkdir -p "$(dirname "$dest")"
+    ln -s "$src" "$dest"
+    echo "Linked $dest -> $src"
+}
+
 # Configuration files which we should prepend their name with dot and
 # install in home folder
 
@@ -152,43 +172,19 @@ declare -a vimBundle=(
     "commentary"
     "fugitive"
     "gruvbox"
-    "happy_hacking.vim"
-    "jellybeans"
     "lightline"
     "lightline-gruvbox"
-    "mlterm-syntax"
-    "papercolor"
-    "solarized8"
-    "tender-colorscheme"
-    "vim-pathogen"
-    "vorange"
-    "wombat256"
-    "zenburn"
 )
 
-if [[ ! -f $PWD/vim/bundle/vim-pathogen/autoload/pathogen.vim ]]; then
+if [[ ! -f $PWD/vim/pack/dotfiles/start/gruvbox/colors/gruvbox.vim ]]; then
     echo "Vim submodules are not initialized. Run: git submodule update --init --recursive" >&2
 fi
 
-shopt -s nullglob
-
 for vim in "${vimBundle[@]}"; do
-    for subdir in plugin doc colors autoload test; do
-        bundleDir="$PWD/vim/bundle/$vim/$subdir"
-        [[ -d $bundleDir ]] || continue
-
-        bundleFiles=()
-        for path in "$bundleDir"/*; do
-            [[ -f $path ]] || continue
-            bundleFiles+=("$(basename "$path")")
-        done
-
-        if (( ${#bundleFiles[@]} > 0 )); then
-            checkInstallConfig bundleFiles "vim/bundle/$vim/$subdir" ".vim/bundle/$vim/$subdir" "false" "false"
-        fi
-    done
+    src="$PWD/vim/pack/dotfiles/start/$vim"
+    if [[ -d $src ]] && [[ -n $(ls -A "$src") ]]; then
+        install_tree_link "$src" "$HOME/.vim/pack/dotfiles/start/$vim"
+    fi
 done
-
-shopt -u nullglob
 
 exit 0

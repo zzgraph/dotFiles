@@ -24,6 +24,20 @@ Repository modules in =bashrc.d/=:
 Private or machine-local drop-ins such as =90-secrets.sh= can live in
 =~/.bashrc.d/= and are not tracked by this repository.
 
+* Vim plugins
+
+Vim uses its built-in package system instead of Pathogen. Plugin
+submodules live under =vim/pack/dotfiles/start/= and =install.sh= copies
+them to =~/.vim/pack/dotfiles/start/=:
+
+- =gruvbox=: active color scheme.
+- =lightline=: statusline plugin.
+- =lightline-gruvbox=: Gruvbox theme for lightline.
+- =fugitive=: Git commands inside Vim.
+- =commentary=: comment/uncomment commands such as =gcc=.
+
+Unused color schemes and the mlterm syntax plugin were removed.
+
 * System packages
 
 The Fedora packages required by these dotfiles are listed in =packages.txt=
@@ -57,7 +71,8 @@ bash install.sh
 The script copies the configuration files into the home directory
 (=.bashrc=, =.bash_profile=, =.dir_colors=, =.vimrc=, =.tmux.conf=,
 =.gitconfig=, =.gitignore_global=, =.bashrc.d/=, =bin/emc=, vim plugins
-under =~/.vim/bundle/=, and =starship.toml= to =~/.config/starship.toml=).
+under =~/.vim/pack/dotfiles/start/=, and =starship.toml= to
+=~/.config/starship.toml=).
 Files whose content differs from the repository copy are first backed up
 to =~/.rcfiles.backup/= with a timestamp. Files that are already identical
 are left untouched, so the script can be run repeatedly. Modules from the
